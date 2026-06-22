@@ -6,25 +6,28 @@ let number2 = prompt("Insert the second number ");
 let number1Int = parseInt(number1, 10);
 let number2Int = parseInt(number2, 10);
 
-if(isNaN(number1Int) || isNaN(number2Int))
-    {
-        prompt("Enter valid number")
-    }
-else
-    {
-        if( number1Int > number2Int )
-        {
-            console.log(number1Int + ' is greater than ' + number2Int);
-        }
-        if(number1Int == number2Int)
-        {
-            console.log((number1Int + ' is equal to ' + number2Int))
-        }
-        if( number1Int < number2Int )
-        {
-            console.log(number1Int + ' is lower than ' + number2Int);
-        }
-    }
+while(isNaN(number1Int) || isNaN(number2Int))
+{
+    console.log("Enter valid number for both input")
+    number1 = prompt("Insert the first number ");
+    number2 = prompt("Insert the second number ");
+
+    number1Int = parseInt(number1, 10);
+    number2Int = parseInt(number2, 10);
+}
+
+if( number1Int > number2Int )
+{
+    console.log(number1Int + ' is greater than ' + number2Int);
+}
+if(number1Int == number2Int)
+{
+    console.log((number1Int + ' is equal to ' + number2Int))
+}
+if( number1Int < number2Int )
+{
+    console.log(number1Int + ' is lower than ' + number2Int);
+}
 
 
 
