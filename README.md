@@ -1,0 +1,2 @@
+# JSMayerfieldInternship
+JavaScript Assignments
