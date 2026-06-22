@@ -8,7 +8,7 @@ let number2Int = parseInt(number2, 10);
 
 while(isNaN(number1Int) || isNaN(number2Int))
 {
-    console.log("Enter valid number for both input")
+    console.log("Enter valid values for both input")
     number1 = prompt("Insert the first number ");
     number2 = prompt("Insert the second number ");
 
