@@ -4,8 +4,9 @@ function generateRandomNumber() {
 
 function getPlayerGuess() {
     let guess;
+    let inputStatus = "invalid";
 
-    while (true) {
+    while (inputStatus === "invalid") {
         const input = prompt("Enter your guess (1-100):");
 
         if (input === null) {
@@ -15,12 +16,14 @@ function getPlayerGuess() {
 
         guess = parseInt(input, 10);
 
-        if (!isNaN(guess) && guess >= 1 && guess <= 100) {
-            return guess;
+        if (isNaN(guess) || guess < 1 || guess > 100) {
+            console.log("Invalid input. Please enter a whole number between 1 and 100.");
+        } else {
+            inputStatus = "valid";
         }
-
-        console.log("Invalid input. Please enter a whole number between 1 and 100.");
     }
+
+    return guess;
 }
 
 function checkGuess(playerGuess, correctNumber) {
@@ -35,8 +38,8 @@ function checkGuess(playerGuess, correctNumber) {
     return "Correct!";
 }
 
-function calculateScore(attempts, won) {
-    if (!won) {
+function calculateScore(attempts, gameStatus) {
+    if (gameStatus !== "won") {
         return 0;
     }
 
@@ -48,12 +51,11 @@ function game() {
     const correctNumber = generateRandomNumber();
     const maxAttempts = 10;
     let attempts = 0;
-    let won = false;
-
+    let gameStatus = "playing";
     console.log("Welcome to the Number Guessing Game!");
     console.log("Guess the number between 1 and 100. You have up to 10 attempts.");
 
-    while (attempts < maxAttempts) {
+    while (attempts < maxAttempts && gameStatus === "playing") {
         attempts++;
 
         console.log(`Attempt ${attempts} of ${maxAttempts}`);
@@ -61,29 +63,34 @@ function game() {
         const playerGuess = getPlayerGuess();
 
         if (playerGuess === null) {
-            console.log("You gave up. The evil AI wins!");
-            console.log(`Attempts used: ${attempts - 1}`);
-            console.log(`Score: ${calculateScore(attempts - 1, false)}`);
-            return;
+            gameStatus = "cancelled";
+            break;
         }
 
         const result = checkGuess(playerGuess, correctNumber);
         console.log(result);
 
         if (result === "Correct!") {
-            won = true;
-            break;
+            gameStatus = "won";
         }
     }
 
-    if (won) {
-        console.log("You defeated the evil AI! You guessed the number!");
-    } else {
-        console.log(`You lost! The correct number was ${correctNumber}.`);
+    if (gameStatus === "playing") {
+        gameStatus = "lost";
     }
 
-    console.log(`Attempts used: ${attempts}`);
-    console.log(`Score: ${calculateScore(attempts, won)}`);
+    if (gameStatus === "won") {
+        console.log("You defeated the evil AI! You guessed the number!");
+    } else if (gameStatus === "lost") {
+        console.log(`You lost! The correct number was ${correctNumber}.`);
+    } else if (gameStatus === "cancelled") {
+        console.log("You gave up. The evil AI wins!");
+    }
+
+    const attemptsUsed = gameStatus === "cancelled" ? attempts - 1 : attempts;
+
+    console.log(`Attempts used: ${attemptsUsed}`);
+    console.log(`Score: ${calculateScore(attemptsUsed, gameStatus)}`);
 }
 
 game();

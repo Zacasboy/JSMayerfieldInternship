@@ -6,30 +6,30 @@ function computerPlay() {
 
 function playRound(playerSelection, computerSelection) {
     const player = playerSelection.trim().toLowerCase();
-    const computer = computerSelection.toLowerCase();
-
-    const formatChoice = (choice) => {
-        return choice.charAt(0).toUpperCase() + choice.slice(1);
-    };
-
-    const playerChoice = formatChoice(player);
-    const computerChoice = formatChoice(computer);
+    const computer = computerSelection.trim().toLowerCase();
 
     if (player === computer) {
-        return `It's a tie! Both chose ${playerChoice}.`;
+        return "It's a tie! Both chose the same.";
     }
 
-    const winningPlays = {
-        rock: "scissors",
-        paper: "rock",
-        scissors: "paper"
-    };
-
-    if (winningPlays[player] === computer) {
-        return `You Win! ${playerChoice} beats ${computerChoice}`;
+    if (player === "rock" && computer === "scissors") {
+        return "You Win! Rock beats Scissors";
     }
-
-    return `You Lose! ${computerChoice} beats ${playerChoice}`;
+    if (player === "rock" && computer === "paper") {
+        return "You Lose! Paper beats Rock";
+    }
+    if (player === "paper" && computer === "scissors") {
+        return "You Lose! Scissors beats Paper";
+    }
+    if (player === "scissors" && computer === "rock") {
+        return "You Lose! Rock beats Scissors";
+    }
+    if (player === "paper" && computer === "rock") {
+        return "You Win! Paper beats Rock";
+    }
+    if (player === "scissors" && computer === "paper") {
+        return "You Win! Scissors beats Paper";
+    }
 }
 
 function getPlayerSelection() {
